@@ -8,6 +8,10 @@ Version:	3.2.0
 Release:	7
 Source0:	http://download.kde.org/stable/%{name}/src/%{name}-%{version}.tar.xz
 Patch1:		kreport-3.0.2-pkgconfig.patch
+# Python 2 is gone. The shared-data compiler runs on Python 3.
+Patch2:		kreport-3.2.0-python3-sdc.patch
+# CMake 4 no longer allows CMP0059 OLD.
+Patch3:		kreport-3.2.0-cmake-cmp0059.patch
 Summary:	Framework for the creation and generation of reports
 URL:		https://community.kde.org/KReport
 License:	LGPLv2+
@@ -33,7 +37,6 @@ BuildRequires:	cmake(KF5I18n)
 BuildRequires:	cmake(KF5I18n)
 BuildRequires:	cmake(KPropertyCore)
 BuildRequires:	cmake(KPropertyWidgets)
-BuildRequires:	python2
 BuildRequires:	doxygen graphviz qt5-assistant
 Requires:	%{libname} = %{EVRD}
 
@@ -72,8 +75,6 @@ It is used by Kexi and Calligra Plan.
 %prep
 %setup -q
 %autopatch -p1
-# Build script requires python 2.x
-#ln -s %{_bindir}/python2 python
 export PATH=`pwd`:%{_libdir}/qt5/bin:$PATH
 
 %cmake_kde5
